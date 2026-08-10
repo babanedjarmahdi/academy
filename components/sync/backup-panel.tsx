@@ -54,7 +54,7 @@ export function BackupPanel() {
         cloud sync, or to move progress to a new device.
       </p>
       {msg ? (
-        <p className={msg.ok ? "text-sm text-accent" : "text-sm text-red-400"}>{msg.text}</p>
+        <p className={msg.ok ? "text-sm text-success" : "text-sm text-destructive"}>{msg.text}</p>
       ) : null}
     </div>
   );

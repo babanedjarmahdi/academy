@@ -38,7 +38,7 @@ export default function CurriculumPage() {
               >
                 <Link
                   href={`/curriculum/${semester.id}`}
-                  className="group block rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                  className="group block panel p-6 transition-colors hover:border-primary/40"
                 >
                   <div className="flex flex-wrap items-center gap-4">
                     <div
@@ -52,11 +52,11 @@ export default function CurriculumPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                           Semester {semester.number}
                         </span>
                         {status?.complete ? (
-                          <span className="flex items-center gap-1 text-xs font-medium text-accent">
+                          <span className="flex items-center gap-1 text-xs font-medium text-success">
                             <CheckCircle2 className="h-3.5 w-3.5" /> Complete
                           </span>
                         ) : null}
@@ -78,7 +78,7 @@ export default function CurriculumPage() {
                         </span>
                         <span>{pct}%</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-secondary">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{ width: `${pct}%`, backgroundColor: semester.color }}
@@ -87,7 +87,7 @@ export default function CurriculumPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/40 pt-4">
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <GraduationCap className="h-3.5 w-3.5" />
                       {semester.modules.length} modules

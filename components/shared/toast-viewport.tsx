@@ -13,8 +13,8 @@ const typeStyles = {
   },
   achievement: {
     icon: Award,
-    iconClass: "text-accent",
-    ring: "ring-accent/30",
+    iconClass: "text-success",
+    ring: "ring-success/30",
   },
   info: {
     icon: Info,
@@ -41,7 +41,7 @@ export function ToastViewport() {
               exit={{ opacity: 0, x: 24, transition: { duration: 0.2 } }}
               onClick={() => dismissToast(toast.id)}
               className={cn(
-                "pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-border bg-popover/95 p-3.5 text-left shadow-lg ring-1 backdrop-blur-xl",
+                "pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-border/40 bg-popover/95 p-3.5 text-left shadow-lg ring-1 backdrop-blur-xl",
                 style.ring
               )}
             >

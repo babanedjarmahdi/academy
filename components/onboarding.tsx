@@ -25,7 +25,7 @@ export function Onboarding() {
 
   return (
     <div className="flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_-10%,hsl(var(--primary)/0.12),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_-10%,hsl(var(--primary)/0.14),transparent_70%),radial-gradient(ellipse_45%_35%_at_90%_105%,hsl(var(--accent)/0.12),transparent_65%)]" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export function Onboarding() {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.1, type: "spring", stiffness: 200, damping: 18 }}
-            className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent shadow-xl shadow-primary/25"
+            className="flex h-16 w-16 items-center justify-center rounded-2xl brand-gradient-hero shadow-xl shadow-primary/25"
           >
             <LogoMark bare className="h-10 w-10 text-primary-foreground" />
           </motion.div>
@@ -57,9 +57,9 @@ export function Onboarding() {
             {highlights.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="flex items-center gap-4 rounded-xl border border-border bg-card/60 p-4"
+                className="panel flex items-center gap-4 p-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/70">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-elevated/80">
                   <Icon className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -70,7 +70,7 @@ export function Onboarding() {
             ))}
             <button
               onClick={() => setStarted(true)}
-              className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
+              className="btn-primary group mt-4 w-full py-3"
             >
               Get started
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -80,10 +80,10 @@ export function Onboarding() {
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mt-8 rounded-2xl border border-border bg-card/70 p-6"
+            className="mt-8 panel p-6"
           >
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-6 w-6 text-accent" />
+              <CheckCircle2 className="h-6 w-6 text-success" />
               <h2 className="text-lg font-semibold">You&apos;re all set</h2>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -93,7 +93,7 @@ export function Onboarding() {
             </p>
             <button
               onClick={completeOnboarding}
-              className="group mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition-all hover:bg-accent/90"
+              className="btn-primary group mt-5 w-full py-3"
             >
               Enter the Academy
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

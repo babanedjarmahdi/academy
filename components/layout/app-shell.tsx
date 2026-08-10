@@ -14,6 +14,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { hydrated } = useAcademy();
   const router = useRouter();
+  const isDashboard = pathname === "/";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -41,7 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border bg-sidebar lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border/40 bg-gradient-to-b from-sidebar via-sidebar to-sidebar/60 lg:flex">
         <SidebarContent />
       </aside>
 
@@ -60,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border bg-sidebar"
+              className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-border/40 bg-sidebar"
             >
               <button
                 onClick={() => setMobileOpen(false)}
@@ -77,7 +78,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="lg:pl-64">
         <Topbar onMenuClick={() => setMobileOpen(true)} />
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main
+          className={`mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8 ${
+            isDashboard ? "max-w-screen-2xl" : "max-w-6xl"
+          }`}
+        >
           {children}
         </main>
       </div>

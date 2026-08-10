@@ -74,7 +74,7 @@ export default function LessonPage() {
           </Link>
         </nav>
 
-        <header className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <header className="panel p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <DifficultyBadge difficulty={lesson.difficulty} />
             {lesson.technologies.map((tech) => (
@@ -107,7 +107,7 @@ export default function LessonPage() {
           </div>
 
           {prog.completed ? (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-accent">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-success/25 bg-success/10 px-3 py-2 text-sm text-success">
               <CheckCircle2 className="h-4 w-4" />
               Completed{prog.completedAt ? ` · ${formatRelative(prog.completedAt)}` : ""} — you
               earned {totalXp} XP
@@ -136,7 +136,7 @@ export default function LessonPage() {
               {lesson.prerequisites.map((p) => (
                 <span
                   key={p}
-                  className="rounded-md border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground"
+                  className="rounded-md border border-border/40 bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground"
                 >
                   {p}
                 </span>
@@ -187,8 +187,8 @@ export default function LessonPage() {
             {lesson.resources.length > 0 ? (
               <ExternalLinks title="More resources" links={lesson.resources} accent="text-primary" />
             ) : null}
-            <div className="rounded-lg border border-border bg-secondary/20 p-3.5">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-red-400">
+            <div className="rounded-lg border border-border/40 bg-secondary/20 p-3.5">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-red-400">
                 <Youtube className="h-3.5 w-3.5" /> Best video
               </p>
               <a
@@ -203,8 +203,8 @@ export default function LessonPage() {
           </div>
         </Section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border bg-secondary/20 px-6 py-4">
+        <section className="panel overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border/40 bg-secondary/20 px-6 py-4">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <CircleDashed className="h-4 w-4 text-primary" />
               Exercises
@@ -240,10 +240,10 @@ export default function LessonPage() {
           </div>
         </section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border bg-secondary/20 px-6 py-4">
+        <section className="panel overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border/40 bg-secondary/20 px-6 py-4">
             <h2 className="flex items-center gap-2 text-base font-semibold">
-              <Wrench className="h-4 w-4 text-accent" />
+              <Wrench className="h-4 w-4 text-primary" />
               Mini project
             </h2>
             <span className="text-xs text-muted-foreground">+{MINI_PROJECT_XP} XP</span>
@@ -275,8 +275,8 @@ export default function LessonPage() {
           </div>
         </section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border bg-secondary/20 px-6 py-4">
+        <section className="panel overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border/40 bg-secondary/20 px-6 py-4">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <ListChecks className="h-4 w-4 text-primary" />
               Lesson checklist
@@ -308,9 +308,9 @@ export default function LessonPage() {
           </div>
         </section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-border bg-secondary/20 px-6 py-4">
-            <NotebookPen className="h-4 w-4 text-accent" />
+        <section className="panel overflow-hidden">
+          <div className="flex items-center gap-2 border-b border-border/40 bg-secondary/20 px-6 py-4">
+            <NotebookPen className="h-4 w-4 text-primary" />
             <h2 className="text-base font-semibold">Personal notes</h2>
           </div>
           <div className="p-5">
@@ -326,7 +326,7 @@ export default function LessonPage() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="panel flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-semibold">
               {prog.completed ? "Lesson complete" : "Finished studying?"}
@@ -346,7 +346,7 @@ export default function LessonPage() {
           </Button>
         </div>
 
-        <nav className="flex items-center justify-between gap-4 border-t border-border pt-6">
+        <nav className="flex items-center justify-between gap-4 border-t border-border/40 pt-6">
           {prev ? (
             <LessonNavLink
               direction="prev"
@@ -393,7 +393,7 @@ function Section({
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      className="card-surface p-6"
+      className="panel p-6"
     >
       <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
         <Icon className="h-4 w-4 text-primary" />
@@ -414,8 +414,8 @@ function ExternalLinks({
   accent?: string;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-secondary/20 p-3.5">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className="rounded-lg border border-border/40 bg-secondary/20 p-3.5">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         {title}
       </p>
       <ul className="space-y-1.5">

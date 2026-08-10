@@ -41,7 +41,7 @@ export default function ProjectsPage() {
               >
                 <Link
                   href={capstoneHref(semester)}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
+                  className="group flex h-full flex-col panel p-5 transition-colors hover:border-primary/40"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div
@@ -54,11 +54,11 @@ export default function ProjectsPage() {
                       <Rocket className="h-5 w-5" />
                     </div>
                     {prog.completed ? (
-                      <span className="flex items-center gap-1 rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+                      <span className="flex items-center gap-1 rounded-md border border-success/25 bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Completed
                       </span>
                     ) : (
-                      <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                         S{index + 1}
                       </span>
                     )}
@@ -78,7 +78,7 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center gap-3 border-t border-border pt-3.5 text-xs text-muted-foreground">
+                  <div className="mt-4 flex items-center gap-3 border-t border-border/40 pt-3.5 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" />
                       ~{capstone.estimatedHours}h
@@ -90,7 +90,7 @@ export default function ProjectsPage() {
                     <span
                       className={cn(
                         "ml-auto inline-flex items-center gap-1 text-xs font-medium",
-                        prog.completed ? "text-accent" : "text-primary"
+                        prog.completed ? "text-success" : "text-primary"
                       )}
                     >
                       {checklistDone > 0

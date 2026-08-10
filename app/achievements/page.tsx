@@ -108,13 +108,13 @@ export default function AchievementsPage() {
           title="Achievements"
           description="Earn achievements as you complete lessons, build projects, and keep your streak alive."
         >
-          <span className="rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
+          <span className="rounded-lg border border-border/40 bg-secondary/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
             {unlocked.size} / {ACHIEVEMENTS.length} unlocked
           </span>
         </PageHeader>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <h2 className="eyebrow mb-3 text-muted-foreground">
             Milestones
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -126,14 +126,14 @@ export default function AchievementsPage() {
                 <div
                   key={def.id}
                   className={cn(
-                    "relative flex flex-col rounded-xl border p-4 transition-colors",
-                    isUnlocked
-                      ? "border-accent/30 bg-card"
-                      : "border-border bg-card/60 opacity-80"
+                    "panel relative flex flex-col p-4 transition-colors",
+                      isUnlocked
+                        ? "!border-success/30"
+                        : "opacity-80"
                   )}
                 >
                   {isUnlocked ? (
-                    <span className="absolute right-3 top-3 flex items-center gap-1 rounded-md bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold text-accent">
+                    <span className="absolute right-3 top-3 flex items-center gap-1 rounded-md bg-success/15 px-1.5 py-0.5 text-[10px] font-bold text-success">
                       <Award className="h-3 w-3" /> +{def.reward} XP
                     </span>
                   ) : (
@@ -144,7 +144,7 @@ export default function AchievementsPage() {
                   <div
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-lg",
-                      isUnlocked ? "bg-accent/15 text-accent" : "bg-secondary text-muted-foreground"
+                      isUnlocked ? "bg-success/15 text-success" : "bg-secondary text-muted-foreground"
                     )}
                   >
                     <Icon className="h-5 w-5" />
@@ -157,7 +157,7 @@ export default function AchievementsPage() {
                     <div className="mt-3">
                       <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
                         <div
-                          className="h-full rounded-full bg-primary transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
                           style={{ width: `${bar.pct}%` }}
                         />
                       </div>
@@ -174,7 +174,7 @@ export default function AchievementsPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <h2 className="eyebrow mb-3 text-muted-foreground">
             Technology mastery
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,14 +185,14 @@ export default function AchievementsPage() {
                 <div
                   key={def.id}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl border p-4",
-                    isUnlocked ? "border-accent/30 bg-card" : "border-border bg-card/60 opacity-80"
+                    "panel flex items-center gap-3 p-4 transition-colors",
+                    isUnlocked ? "!border-success/30" : "opacity-80"
                   )}
                 >
                   <div
                     className={cn(
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-                      isUnlocked ? "bg-accent/15 text-accent" : "bg-secondary text-muted-foreground"
+                      isUnlocked ? "bg-success/15 text-success" : "bg-secondary text-muted-foreground"
                     )}
                   >
                     <Icon className="h-5 w-5" />
@@ -200,7 +200,7 @@ export default function AchievementsPage() {
                   <div className="min-w-0">
                     <h3 className="truncate text-sm font-semibold">{def.title}</h3>
                     <p className="truncate text-xs text-muted-foreground">{def.description}</p>
-                    <p className="mt-0.5 text-[11px] text-accent">
+                    <p className="mt-0.5 text-[11px] text-success">
                       {isUnlocked ? `+${def.reward} XP earned` : `Unlocks +${def.reward} XP`}
                     </p>
                   </div>

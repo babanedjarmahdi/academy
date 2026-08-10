@@ -51,9 +51,12 @@ export default function CapstonePage() {
           Projects
         </Link>
 
-        <header className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <header className="panel panel-glow relative overflow-hidden p-6 sm:p-8">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-primary/10 blur-3xl" />
+          <div className="relative">
+            <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
               Semester {semester.number}
             </span>
             <DifficultyBadge difficulty={capstone.difficulty} />
@@ -82,16 +85,17 @@ export default function CapstonePage() {
             </span>
           </div>
           {prog.completed ? (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-accent">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-success/25 bg-success/10 px-3 py-2 text-sm text-success">
               <CheckCircle2 className="h-4 w-4" />
               Project completed
               {prog.completedAt ? ` · ${formatRelative(prog.completedAt)}` : ""}
             </div>
           ) : null}
+          </div>
         </header>
 
         {capstone.objectives.length > 0 ? (
-          <section className="card-surface p-6">
+          <section className="panel p-6">
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
               <Target className="h-4 w-4 text-primary" />
               What you&apos;ll build
@@ -108,16 +112,16 @@ export default function CapstonePage() {
         ) : null}
 
         {capstone.requiredSkills.length > 0 ? (
-          <section className="card-surface p-6">
+          <section className="panel p-6">
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
-              <Wrench className="h-4 w-4 text-accent" />
+              <Wrench className="h-4 w-4 text-primary" />
               Skills you&apos;ll apply
             </h2>
             <div className="flex flex-wrap gap-2">
               {capstone.requiredSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-md border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground"
+                  className="rounded-md border border-border/40 bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground"
                 >
                   {skill}
                 </span>
@@ -126,8 +130,8 @@ export default function CapstonePage() {
           </section>
         ) : null}
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border bg-secondary/20 px-6 py-4">
+        <section className="panel overflow-hidden">
+          <div className="flex items-center justify-between border-b border-border/40 bg-secondary/20 px-6 py-4">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <ListChecks className="h-4 w-4 text-primary" />
               Build checklist
@@ -157,9 +161,9 @@ export default function CapstonePage() {
           </ul>
         </section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-border bg-secondary/20 px-6 py-4">
-            <NotebookPen className="h-4 w-4 text-accent" />
+        <section className="panel overflow-hidden">
+          <div className="flex items-center gap-2 border-b border-border/40 bg-secondary/20 px-6 py-4">
+            <NotebookPen className="h-4 w-4 text-primary" />
             <h2 className="text-base font-semibold">Project notes</h2>
           </div>
           <div className="p-5">
@@ -172,8 +176,8 @@ export default function CapstonePage() {
           </div>
         </section>
 
-        <section className="card-surface overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-border bg-secondary/20 px-6 py-4">
+        <section className="panel overflow-hidden">
+          <div className="flex items-center gap-2 border-b border-border/40 bg-secondary/20 px-6 py-4">
             <Star className="h-4 w-4 text-amber-400" />
             <h2 className="text-base font-semibold">Final review</h2>
           </div>
@@ -187,7 +191,7 @@ export default function CapstonePage() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="panel flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-semibold">
               {prog.completed ? "Project complete" : "Ready to ship it?"}

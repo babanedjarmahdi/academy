@@ -125,7 +125,7 @@ export default function SearchPage() {
             <select
               value={tech}
               onChange={(e) => setTech(e.target.value)}
-              className="h-8 rounded-md border border-border bg-secondary/40 px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="h-8 rounded-md border border-border/40 bg-secondary/40 px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               <option value="all">All technologies</option>
               {allTech.map((t) => (
@@ -144,7 +144,7 @@ export default function SearchPage() {
           </p>
 
           {results.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/40 px-6 py-16 text-center">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border/40 bg-card/40 px-6 py-16 text-center">
               <SearchX className="h-8 w-8 text-muted-foreground" />
               <h3 className="mt-3 text-sm font-semibold">No results</h3>
               <p className="mt-1 max-w-sm text-sm text-muted-foreground">
@@ -157,13 +157,13 @@ export default function SearchPage() {
                 <Link
                   key={r.id}
                   href={r.href}
-                  className="group flex flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 sm:flex-row sm:items-center"
+                  className="group panel flex flex-col gap-2 p-4 transition-colors hover:border-primary/40 sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                          "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest",
                           r.kind === "capstone"
                             ? "bg-accent/15 text-accent"
                             : "bg-primary/10 text-primary"
@@ -175,7 +175,7 @@ export default function SearchPage() {
                         {r.title}
                       </h3>
                       {r.completed ? (
-                        <span className="text-[10px] font-medium text-accent">Completed</span>
+                        <span className="text-[10px] font-medium text-success">Completed</span>
                       ) : null}
                     </div>
                     <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
@@ -222,7 +222,7 @@ function FilterPills({
             "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
             value === opt.value
               ? "border-primary/40 bg-primary/10 text-primary"
-              : "border-border bg-secondary/40 text-muted-foreground hover:bg-secondary"
+              : "border-border/40 bg-secondary/40 text-muted-foreground hover:bg-secondary"
           )}
         >
           {opt.label}

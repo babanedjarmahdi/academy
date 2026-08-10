@@ -12,7 +12,7 @@ const meta: Record<
   synced: {
     label: "Synced",
     icon: Cloud,
-    className: "text-accent border-accent/25 bg-accent/10",
+    className: "text-success border-success/25 bg-success/10",
   },
   syncing: {
     label: "Syncing…",
@@ -29,17 +29,17 @@ const meta: Record<
   error: {
     label: "Sync error",
     icon: CloudOff,
-    className: "text-red-400 border-red-500/25 bg-red-500/10",
+    className: "text-destructive border-destructive/25 bg-destructive/10",
   },
   "signed-out": {
     label: "Sync off",
     icon: CloudOff,
-    className: "text-muted-foreground border-border bg-secondary/50",
+    className:         "text-muted-foreground border-border/40 bg-secondary/50",
   },
   unconfigured: {
     label: "Sync off",
     icon: CloudOff,
-    className: "text-muted-foreground border-border bg-secondary/50",
+    className:         "text-muted-foreground border-border/40 bg-secondary/50",
   },
 };
 

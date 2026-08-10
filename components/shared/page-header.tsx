@@ -17,7 +17,7 @@ export function PageHeader({
     <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between", className)}>
       <div className="flex items-start gap-3">
         {Icon ? (
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary/60">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-gradient-to-br from-primary/15 to-accent/10">
             <Icon className="h-5 w-5 text-primary" />
           </div>
         ) : null}

@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import { AcademyProvider } from "@/context/academy-provider";
 import { SyncProvider } from "@/context/sync-provider";
+import { ThemeProvider } from "@/context/theme-provider";
 import { ToastViewport } from "@/components/shared/toast-viewport";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const heading = Manrope({
+  subsets: ["latin"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -27,14 +34,27 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${sans.variable} ${heading.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("nexus:theme");var v=localStorage.getItem("nexus:theme-variant");var d=t?t==="dark":true;var el=document.documentElement;el.dataset.theme=v==="minimal"?"minimal":"modern";el.classList.toggle("dark",d);el.classList.toggle("light",!d);}catch(e){document.documentElement.classList.add("dark");document.documentElement.dataset.theme="modern";}})();`,
+          }}
+        />
+      </head>
       <body>
-        <AcademyProvider>
-          <SyncProvider>
-            {children}
-            <ToastViewport />
-          </SyncProvider>
-        </AcademyProvider>
+        <ThemeProvider>
+          <AcademyProvider>
+            <SyncProvider>
+              {children}
+              <ToastViewport />
+            </SyncProvider>
+          </AcademyProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

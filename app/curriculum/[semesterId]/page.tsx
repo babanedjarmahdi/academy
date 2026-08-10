@@ -47,13 +47,14 @@ export default function SemesterPage() {
           Curriculum
         </Link>
 
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="panel relative overflow-hidden p-6 sm:p-8">
           <div
             className="pointer-events-none absolute inset-0 opacity-10"
             style={{
               background: `radial-gradient(ellipse 50% 80% at 10% 0%, ${semester.color}, transparent 70%)`,
             }}
           />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative">
             <div className="flex flex-wrap items-center gap-3">
               <span
@@ -95,7 +96,7 @@ export default function SemesterPage() {
                 </span>
                 <span>{pct}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-secondary">
+              <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{ width: `${pct}%`, backgroundColor: semester.color }}
@@ -110,7 +111,7 @@ export default function SemesterPage() {
             <section key={module.id}>
               <div className="mb-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-secondary text-xs font-bold text-primary">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border/40 bg-secondary text-xs font-bold text-primary">
                     {mIndex + 1}
                   </span>
                   <h2 className="text-lg font-bold tracking-tight">{module.title}</h2>
@@ -128,7 +129,7 @@ export default function SemesterPage() {
               </div>
 
               <div className="ml-0 sm:ml-11">
-                <ol className="space-y-2 border-l border-border pl-0 sm:pl-4">
+                <ol className="space-y-2 border-l border-border/40 pl-0 sm:pl-4">
                   {module.lessons.map((lesson, lIndex) => {
                     const prog = getLessonProgress(lesson.id);
                     const isFirst = mIndex === 0 && lIndex === 0;
@@ -141,14 +142,14 @@ export default function SemesterPage() {
                       >
                         <Link
                           href={lessonHref(semester, module, lesson)}
-                          className="group relative flex items-center gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-primary/40 hover:bg-secondary/30"
+                          className="group relative flex items-center gap-3 rounded-lg border border-border/40 bg-card p-3.5 transition-colors hover:border-primary/40 hover:bg-secondary/30"
                         >
                           <span
                             className={cn(
                               "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border",
                               prog.completed
-                                ? "border-accent/40 bg-accent/15 text-accent"
-                                : "border-border bg-secondary text-muted-foreground"
+                                ? "border-success/40 bg-success/15 text-success"
+                                : "border-border/40 bg-secondary text-muted-foreground"
                             )}
                           >
                             {prog.completed ? (
@@ -187,7 +188,7 @@ export default function SemesterPage() {
           ))}
         </div>
 
-        <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="panel p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -215,12 +216,10 @@ export default function SemesterPage() {
               <Link
                 href={capstoneHref(semester)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all",
-                  capstoneProg.completed
-                    ? "border border-border bg-secondary text-foreground hover:bg-secondary/70"
-                    : allDone
-                      ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                      : "bg-primary text-primary-foreground hover:bg-primary/90"
+                  "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]",
+                  capstoneProg.completed || !allDone
+                    ? "border border-border/70 bg-surface/40 text-foreground backdrop-blur-xl hover:border-border/80 hover:bg-surface/70"
+                    : "bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-glow-primary hover:from-primary-hover hover:to-accent hover:shadow-glow-strong"
                 )}
               >
                 {capstoneProg.completed ? (

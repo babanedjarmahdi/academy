@@ -37,21 +37,22 @@ export default function PortfolioPage() {
             value={completed.length}
             sub="of 6 capstones"
             icon={FolderGit2}
-            accent="text-accent"
+            prominent
+            accent="bg-gradient-to-br from-accent/20 to-accent/5 text-accent"
           />
           <StatCard
             label="Total XP"
             value={xp.toLocaleString()}
             sub={`Level ${levelInfo.level} · ${levelInfo.title}`}
             icon={Award}
-            accent="text-primary"
+            accent="bg-gradient-to-br from-primary/20 to-accent/20 text-primary"
           />
           <StatCard
             label="Semesters done"
             value={stats.semestersCompleted}
             sub={`${stats.completedLessons} lessons completed`}
             icon={CheckCircle2}
-            accent="text-accent"
+            accent="bg-gradient-to-br from-accent/20 to-accent/5 text-accent"
           />
         </section>
 
@@ -63,7 +64,7 @@ export default function PortfolioPage() {
             action={
               <Link
                 href="/projects"
-                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                className="btn-primary px-4 py-2.5"
               >
                 Browse projects
               </Link>
@@ -78,7 +79,7 @@ export default function PortfolioPage() {
               return (
                 <article
                   key={capstone.id}
-                  className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent/40"
+                  className="flex flex-col panel p-6 transition-colors hover:border-primary/40"
                 >
                   <div className="flex items-center justify-between">
                     <div
@@ -90,7 +91,7 @@ export default function PortfolioPage() {
                     >
                       <Rocket className="h-5 w-5" />
                     </div>
-                    <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                       Semester {semester.number}
                     </span>
                   </div>
@@ -103,14 +104,14 @@ export default function PortfolioPage() {
                     ))}
                   </div>
                   {review ? (
-                    <div className="mt-4 rounded-lg border border-border bg-secondary/20 p-3.5">
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <div className="mt-4 rounded-lg border border-border/40 bg-secondary/20 p-3.5">
+                      <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                         My review
                       </p>
                       <p className="text-sm leading-relaxed text-foreground/90">{review}</p>
                     </div>
                   ) : null}
-                  <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+                  <div className="mt-4 flex items-center justify-between border-t border-border/40 pt-4">
                     <span className="text-xs text-muted-foreground">
                       {capstone.xp} XP earned
                     </span>

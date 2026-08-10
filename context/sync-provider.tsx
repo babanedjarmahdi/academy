@@ -38,6 +38,9 @@ interface SyncValue {
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (newPassword: string) => Promise<void>;
+  resendConfirmation: (email: string) => Promise<void>;
   syncNow: () => Promise<void>;
   exportBackup: () => void;
   importBackup: (file: File) => Promise<void>;
@@ -226,6 +229,47 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     setError(null);
   }, []);
 
+  const requestPasswordReset = useCallback(async (email: string) => {
+    if (!supabase) throw new Error("Cloud sync is not configured.");
+    setError(null);
+    setStatus("authenticating");
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (err) {
+      setStatus("error");
+      setError(err.message);
+      throw err;
+    }
+    setStatus("signed-out");
+  }, []);
+
+  const updatePassword = useCallback(async (newPassword: string) => {
+    if (!supabase) throw new Error("Cloud sync is not configured.");
+    setError(null);
+    setStatus("authenticating");
+    const { error: err } = await supabase.auth.updateUser({ password: newPassword });
+    if (err) {
+      setStatus("error");
+      setError(err.message);
+      throw err;
+    }
+    setStatus("synced");
+  }, []);
+
+  const resendConfirmation = useCallback(async (email: string) => {
+    if (!supabase) throw new Error("Cloud sync is not configured.");
+    setError(null);
+    setStatus("authenticating");
+    const { error: err } = await supabase.auth.resend({ type: "signup", email });
+    if (err) {
+      setStatus("error");
+      setError(err.message);
+      throw err;
+    }
+    setStatus("signed-out");
+  }, []);
+
   const syncNow = useCallback(async () => {
     if (!supabase) throw new Error("Cloud sync is not configured.");
     if (!user) throw new Error("Sign in first.");
@@ -299,6 +343,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     signIn,
     signUp,
     signOut,
+    requestPasswordReset,
+    updatePassword,
+    resendConfirmation,
     syncNow,
     exportBackup,
     importBackup,

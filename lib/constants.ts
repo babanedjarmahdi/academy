@@ -12,9 +12,9 @@ export const DIFFICULTY_META: Record<
 > = {
   beginner: {
     label: "Beginner",
-    color: "#22C55E",
+    color: "#16A34A",
     xp: 40,
-    className: "bg-accent/15 text-accent border-accent/25",
+    className: "bg-success/15 text-success border-success/25",
   },
   intermediate: {
     label: "Intermediate",
@@ -26,13 +26,13 @@ export const DIFFICULTY_META: Record<
     label: "Advanced",
     color: "#F59E0B",
     xp: 80,
-    className: "bg-amber-500/15 text-amber-400 border-amber-500/25",
+    className: "bg-warning/15 text-warning border-warning/25",
   },
   expert: {
     label: "Expert",
     color: "#EF4444",
     xp: 100,
-    className: "bg-red-500/15 text-red-400 border-red-500/25",
+    className: "bg-destructive/15 text-destructive border-destructive/25",
   },
 };
 

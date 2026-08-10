@@ -6,7 +6,7 @@ export function TechBadge({ tech, className }: { tech: string; className?: strin
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2 py-0.5 text-xs text-muted-foreground",
+        "inline-flex items-center gap-1.5 rounded-md border border-border/40 bg-muted/40 px-2 py-0.5 text-xs text-muted-foreground",
         className
       )}
     >

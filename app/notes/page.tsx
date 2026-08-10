@@ -36,7 +36,7 @@ export default function NotesPage() {
           title="Notes"
           description="Your personal notes across all lessons and projects. Everything is saved locally in your browser."
         >
-          <span className="rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
+          <span className="rounded-lg border border-border/40 bg-secondary/50 px-3 py-1.5 text-sm font-medium text-muted-foreground">
             {stats.notesCount} lessons with notes
           </span>
         </PageHeader>
@@ -51,7 +51,7 @@ export default function NotesPage() {
           <div className="space-y-8">
             {lessonNotes.length > 0 ? (
               <section>
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                <h2 className="eyebrow mb-3 text-muted-foreground">
                   Lesson notes
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -59,7 +59,7 @@ export default function NotesPage() {
                     <Link
                       key={lesson.id}
                       href={lessonHref(semester, module, lesson)}
-                      className="group flex flex-col rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
+                      className="group panel flex flex-col p-4 transition-colors hover:border-primary/40"
                     >
                       <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                         <span className="truncate">S{semester.number} · {module.title}</span>
@@ -86,7 +86,7 @@ export default function NotesPage() {
 
             {capstoneNotes.length > 0 ? (
               <section>
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                <h2 className="eyebrow mb-3 text-muted-foreground">
                   Project notes
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -94,18 +94,18 @@ export default function NotesPage() {
                     <Link
                       key={semester.capstone.id}
                       href={capstoneHref(semester)}
-                      className="group flex flex-col rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent/40"
+                      className="group panel flex flex-col p-4 transition-colors hover:border-primary/40"
                     >
                       <span className="text-[11px] text-muted-foreground">
                         Capstone · Semester {semester.number}
                       </span>
-                      <h3 className="mt-1.5 truncate text-sm font-semibold group-hover:text-accent">
+                      <h3 className="mt-1.5 truncate text-sm font-semibold group-hover:text-primary">
                         {semester.capstone.title}
                       </h3>
                       <p className="mt-1.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                         {prog.notes}
                       </p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent">
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary">
                         Open project <ChevronRight className="h-3 w-3" />
                       </span>
                     </Link>

@@ -2,12 +2,51 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { KeyRound, Loader2, Lock, MailCheck } from "lucide-react";
+import { CloudOff, KeyRound, Loader2, Lock, MailCheck } from "lucide-react";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { useSync } from "@/context/sync-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+
+// Password-recovery emails redirect back to this page carrying either
+// implicit-flow tokens in the URL hash (#access_token=...&refresh_token=...&type=recovery)
+// or a PKCE code (?code=...). Consume them explicitly and scrub them from the
+// URL before rendering, so the form appears regardless of client-init timing
+// and tokens never linger in the address bar or browser history.
+//
+// The bootstrap is memoized at module level: under React StrictMode the effect
+// runs twice per mount; the second run finds no URL params and awaits the
+// in-flight first run instead of racing it with its own getSession().
+let bootstrapPromise: Promise<void> | null = null;
+
+function bootstrapRecoverySession(client: SupabaseClient): Promise<void> {
+  const hash = window.location.hash.replace(/^#/, "");
+  const hashParams = new URLSearchParams(hash);
+  const accessToken = hashParams.get("access_token");
+  const refreshToken = hashParams.get("refresh_token");
+  const code = new URLSearchParams(window.location.search).get("code");
+
+  if (!accessToken && !code) {
+    return bootstrapPromise ?? Promise.resolve();
+  }
+
+  bootstrapPromise = (async () => {
+    if (accessToken && refreshToken) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      const { error } = await client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+      if (error) throw error;
+      return;
+    }
+    if (code) {
+      window.history.replaceState(null, "", window.location.pathname);
+      const { error } = await client.auth.exchangeCodeForSession(code);
+      if (error) throw error;
+    }
+  })();
+  return bootstrapPromise;
+}
 
 function ResetPasswordInner() {
   const { updatePassword } = useSync();
@@ -20,14 +59,23 @@ function ResetPasswordInner() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!supabase) {
+    const client = supabase;
+    if (!client) {
       setChecked(true);
       return;
     }
-    supabase.auth.getSession().then(({ data }) => {
-      setHasSession(Boolean(data.session));
-      setChecked(true);
-    });
+    let active = true;
+    bootstrapRecoverySession(client)
+      .catch(() => {})
+      .then(() => client.auth.getSession())
+      .then(({ data }) => {
+        if (!active) return;
+        setHasSession(Boolean(data.session));
+        setChecked(true);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -75,6 +123,17 @@ function ResetPasswordInner() {
         {!checked ? (
           <div className="flex justify-center py-8">
             <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          </div>
+        ) : !isSupabaseConfigured ? (
+          <div className="panel p-6 text-center">
+            <CloudOff className="mx-auto h-8 w-8 text-muted-foreground" />
+            <p className="mt-3 text-sm font-medium">Cloud sync is not configured</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Password reset requires cloud sync. Add your Supabase keys to .env.local and restart the app.
+            </p>
+            <Button asChild className="mt-5 w-full">
+              <Link href="/settings">Back to settings</Link>
+            </Button>
           </div>
         ) : !hasSession ? (
           <div className="panel p-6 text-center">

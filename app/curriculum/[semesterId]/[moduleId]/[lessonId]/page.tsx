@@ -24,9 +24,9 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/app-shell";
-import { getSemester, prevLesson, nextLessonInSequence, getLessonContext } from "@/data";
+import { getSemester, prevLesson, nextLessonInSequence, getLessonContext, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
-import { lessonHref } from "@/lib/routes";
+import { lessonHref, trackHref } from "@/lib/routes";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
 import { TechBadge } from "@/components/shared/tech-badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -62,13 +62,18 @@ export default function LessonPage() {
   const exercisesDone = lesson.exercises.filter((_, i) => prog.exercises[i]).length;
   const prev = prevLesson(lesson.id);
   const next = nextLessonInSequence(lesson.id);
+  const track = semesterTrack(semester);
 
   return (
     <AppShell>
       <div className="mx-auto max-w-4xl space-y-8">
-        <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <nav className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <Link href="/curriculum" className="hover:text-foreground">
             Curriculum
+          </Link>
+          <span>/</span>
+          <Link href={trackHref(track.id)} className="hover:text-foreground">
+            {track.shortLabel}
           </Link>
           <span>/</span>
           <Link href={`/curriculum/${semester.id}`} className="hover:text-foreground">

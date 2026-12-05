@@ -6,6 +6,8 @@ import { Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "@/lib/constants";
 import { useAcademy } from "@/context/academy-provider";
+import { CURRICULA } from "@/data";
+import { trackHref } from "@/lib/routes";
 import { Logo } from "@/components/brand/logo";
 
 export function SidebarContent() {
@@ -23,16 +25,44 @@ export function SidebarContent() {
           const active =
             item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "flex items-center rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-                active && "bg-gradient-to-r from-primary/20 to-accent/10 font-semibold text-primary"
-              )}
-            >
-              {item.label}
-            </Link>
+            <div key={item.href}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "flex items-center rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                  active && "bg-gradient-to-r from-primary/20 to-accent/10 font-semibold text-primary"
+                )}
+              >
+                {item.label}
+              </Link>
+
+              {item.href === "/curriculum" && pathname.startsWith("/curriculum") ? (
+                <div className="mb-1 ml-3 mt-0.5 space-y-0.5 border-l border-border/40 pl-3">
+                  {CURRICULA.map((track) => {
+                    const href = trackHref(track.id);
+                    const trackActive = pathname === href;
+                    return (
+                      <Link
+                        key={track.id}
+                        href={href}
+                        className={cn(
+                          "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs transition-colors",
+                          trackActive
+                            ? "bg-secondary font-semibold text-foreground"
+                            : "text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: track.color }}
+                        />
+                        {track.shortLabel}
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
           );
         })}
 

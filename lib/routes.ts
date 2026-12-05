@@ -12,6 +12,14 @@ export function capstoneHref(semester: Semester): string {
   return `/projects/${semester.capstone.id}`;
 }
 
+export function semesterHref(semesterId: string): string {
+  return `/curriculum/${semesterId}`;
+}
+
+export function trackHref(trackId: string): string {
+  return `/curriculum/track/${trackId}`;
+}
+
 export function lessonHrefFromId(
   lessonId: string,
   ctx?: { semester: Semester; module: Module; lesson: Lesson }

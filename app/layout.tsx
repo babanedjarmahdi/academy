@@ -3,6 +3,7 @@ import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import { AcademyProvider } from "@/context/academy-provider";
 import { SyncProvider } from "@/context/sync-provider";
 import { ThemeProvider } from "@/context/theme-provider";
+import { TrackProvider } from "@/context/track-provider";
 import { ToastViewport } from "@/components/shared/toast-viewport";
 import "./globals.css";
 
@@ -49,10 +50,12 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <AcademyProvider>
-            <SyncProvider>
-              {children}
-              <ToastViewport />
-            </SyncProvider>
+            <TrackProvider>
+              <SyncProvider>
+                {children}
+                <ToastViewport />
+              </SyncProvider>
+            </TrackProvider>
           </AcademyProvider>
         </ThemeProvider>
       </body>

@@ -11,8 +11,11 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAcademy } from "@/context/academy-provider";
+import { useActiveTrack } from "@/context/track-provider";
+import { useTrackData } from "@/hooks/use-track-data";
+import { TrackSwitch } from "@/components/curriculum/track-switch";
 import { getLessonContext, nextLessonInSequence, CURRICULA, allCapstones, allLessons, trackProgress } from "@/data";
-import { lessonHref } from "@/lib/routes";
+import { lessonHref, trackHref } from "@/lib/routes";
 import { ACHIEVEMENTS } from "@/lib/achievements";
 import { formatDuration, formatRelative, todayKey } from "@/lib/utils";
 import { lessonTotalXp } from "@/lib/xp";
@@ -42,12 +45,12 @@ export function Dashboard() {
     streak,
     xp,
     levelInfo,
-    todayMission,
-    semestersStatus,
     recentActivities,
     unlockedAchievements,
     getLessonProgress,
   } = useAcademy();
+  const { trackId, track } = useActiveTrack();
+  const trackData = useTrackData(trackId);
 
   const studyDays = new Set(state.studyDays);
   const days = Array.from({ length: 7 }, (_, i) => {
@@ -56,7 +59,7 @@ export function Dashboard() {
     return d;
   });
 
-  const mission = todayMission;
+  const mission = trackData.nextLesson;
   const missionCtx = mission ? getLessonContext(mission.id) : undefined;
   const missionHref = missionCtx
     ? lessonHref(missionCtx.semester, missionCtx.module, missionCtx.lesson)
@@ -104,8 +107,9 @@ export function Dashboard() {
             {greeting}, {levelInfo.title}
           </h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            {stats.overallProgress.toFixed(0)}% of the academy complete &middot;{" "}
-            {stats.completedLessons} of {stats.totalLessons} lessons
+            {trackData.progress.percent}% of {track.title} complete &middot;{" "}
+            {trackData.progress.completedLessons} of{" "}
+            {trackData.progress.totalLessons} lessons
           </p>
         </div>
         <Link href={missionHref} className="btn-primary group relative">
@@ -114,6 +118,20 @@ export function Dashboard() {
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </motion.header>
+
+      <motion.div
+        {...fadeUp(0.02)}
+        className="flex flex-wrap items-center gap-3"
+      >
+        <TrackSwitch />
+        <Link
+          href={trackHref(track.id)}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+        >
+          Open track overview
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </motion.div>
 
       <div className="grid gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
@@ -128,7 +146,10 @@ export function Dashboard() {
             upNext={upNext}
             upNextCtx={upNextCtx}
             upNextHref={upNextHref}
-            semesterDone={semestersStatus.every((s) => s.complete)}
+            semesterDone={
+              trackData.progress.completedSemesters ===
+              trackData.progress.totalSemesters
+            }
             lastActivity={lastActivity}
             levelInfo={levelInfo}
           />
@@ -138,15 +159,15 @@ export function Dashboard() {
             className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             <StatCard
-              label="Curriculum"
-              value={`${stats.overallProgress.toFixed(0)}%`}
-              sub={`${stats.completedLessons} of ${stats.totalLessons} lessons`}
+              label={track.shortLabel}
+              value={`${trackData.progress.percent}%`}
+              sub={`${trackData.progress.completedSemesters}/${trackData.progress.totalSemesters} semesters`}
               icon={BookOpen}
               accent="bg-gradient-to-br from-primary/20 to-primary/5 text-primary"
             />
             <StatCard
               label="Lessons"
-              value={`${stats.completedLessons}`}
+              value={`${trackData.progress.completedLessons}`}
               sub={`${stats.weekLessons} this week`}
               icon={CheckCircle2}
               accent="bg-gradient-to-br from-success/20 to-success/10 text-success"
@@ -228,6 +249,7 @@ export function Dashboard() {
 
 function TracksPanel() {
   const { getLessonProgress, getCapstoneProgress } = useAcademy();
+  const { trackId: activeTrackId, setTrackId } = useActiveTrack();
 
   const completedLessonIds = new Set(
     allLessons()
@@ -243,12 +265,12 @@ function TracksPanel() {
   return (
     <motion.section {...fadeUp(0.08)} className="panel p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <p className="eyebrow text-muted-foreground">Learning tracks</p>
+        <p className="eyebrow text-muted-foreground">Track progress</p>
         <Link
           href="/curriculum"
           className="text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
         >
-          Curriculum
+          All tracks
         </Link>
       </div>
 
@@ -260,11 +282,16 @@ function TracksPanel() {
             completedCapstoneIds
           );
           const Icon = track.icon;
+          const active = track.id === activeTrackId;
           return (
-            <Link
+            <div
               key={track.id}
-              href={`/curriculum#${track.id}`}
-              className="group rounded-lg border border-border/40 bg-secondary/40 p-3.5 transition-colors hover:border-primary/40"
+              className={cn(
+                "group rounded-lg border p-3.5 transition-colors",
+                active
+                  ? "border-primary/50 bg-secondary/60 ring-1 ring-primary/20"
+                  : "border-border/40 bg-secondary/40 hover:border-primary/40"
+              )}
             >
               <div className="flex items-center gap-2.5">
                 <span
@@ -276,14 +303,19 @@ function TracksPanel() {
                 >
                   <Icon className="h-4 w-4" />
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold group-hover:text-primary">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">
                     {track.shortLabel}
                   </p>
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
                     {prog.completedSemesters}/{prog.totalSemesters} semesters
                   </p>
                 </div>
+                {active ? (
+                  <span className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-primary">
+                    Viewing
+                  </span>
+                ) : null}
               </div>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
                 <div
@@ -298,7 +330,28 @@ function TracksPanel() {
                 {prog.completedLessons}/{prog.totalLessons} lessons ·{" "}
                 {prog.percent}%
               </p>
-            </Link>
+              <div className="mt-2.5 flex items-center gap-3 border-t border-border/40 pt-2.5">
+                <button
+                  type="button"
+                  onClick={() => setTrackId(track.id)}
+                  disabled={active}
+                  className={cn(
+                    "text-[11px] font-semibold transition-colors",
+                    active
+                      ? "text-muted-foreground/60"
+                      : "text-primary hover:text-primary-hover"
+                  )}
+                >
+                  {active ? "Viewing now" : "Focus dashboard"}
+                </button>
+                <Link
+                  href={trackHref(track.id)}
+                  className="ml-auto text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Open →
+                </Link>
+              </div>
+            </div>
           );
         })}
       </div>

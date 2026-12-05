@@ -16,7 +16,7 @@ import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/app-shell";
 import { getSemester, semesterLessons, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
-import { lessonHref, capstoneHref } from "@/lib/routes";
+import { lessonHref, capstoneHref, trackHref } from "@/lib/routes";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
 import { TechBadge } from "@/components/shared/tech-badge";
 import { formatDuration } from "@/lib/utils";
@@ -41,13 +41,26 @@ export default function SemesterPage() {
   return (
     <AppShell>
       <div className="space-y-8">
-        <Link
-          href="/curriculum"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ChevronLeft className="h-4 w-4" />
-          Curriculum
-        </Link>
+        <nav className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+          <Link
+            href="/curriculum"
+            className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            Curriculum
+          </Link>
+          <span>/</span>
+          <Link
+            href={trackHref(track.id)}
+            className="font-medium transition-colors hover:text-foreground"
+          >
+            {track.shortLabel}
+          </Link>
+          <span>/</span>
+          <span className="font-medium text-foreground">
+            {unitLabel} {semester.number}
+          </span>
+        </nav>
 
         <section className="panel relative overflow-hidden p-6 sm:p-8">
           <div

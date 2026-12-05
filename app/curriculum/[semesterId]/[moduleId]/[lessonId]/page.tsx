@@ -7,11 +7,13 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Brain,
   CheckCircle2,
   CircleDashed,
   ExternalLink,
   Flag,
   GraduationCap,
+  Layers,
   Lightbulb,
   ListChecks,
   NotebookPen,
@@ -34,6 +36,13 @@ import { EXERCISE_XP, MINI_PROJECT_XP } from "@/lib/constants";
 import { lessonTotalXp, lessonBaseXp } from "@/lib/xp";
 import { formatDuration, formatRelative } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import type { DepthLevel } from "@/types";
+
+const DEPTH_META: Record<DepthLevel, { label: string; hint: string }> = {
+  understand: { label: "Understand", hint: "Build a solid mental model" },
+  implement: { label: "Implement", hint: "Apply it in working code" },
+  awareness: { label: "Awareness", hint: "Know when and why to reach for it" },
+};
 
 export default function LessonPage() {
   const params = useParams<{ semesterId: string; moduleId: string; lessonId: string }>();
@@ -77,6 +86,14 @@ export default function LessonPage() {
         <header className="panel p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <DifficultyBadge difficulty={lesson.difficulty} />
+            {lesson.depth ? (
+              <span
+                title={DEPTH_META[lesson.depth].hint}
+                className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-primary"
+              >
+                {DEPTH_META[lesson.depth].label}
+              </span>
+            ) : null}
             {lesson.technologies.map((tech) => (
               <TechBadge key={tech} tech={tech} />
             ))}
@@ -130,6 +147,21 @@ export default function LessonPage() {
           </ul>
         </Section>
 
+        {lesson.topics && lesson.topics.length > 0 ? (
+          <Section icon={Layers} title="Topics covered">
+            <div className="flex flex-wrap gap-2">
+              {lesson.topics.map((topic) => (
+                <span
+                  key={topic}
+                  className="rounded-md border border-border/40 bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground"
+                >
+                  {topic}
+                </span>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+
         {lesson.prerequisites.length > 0 ? (
           <Section icon={GraduationCap} title="Prerequisites">
             <div className="flex flex-wrap gap-2">
@@ -171,6 +203,21 @@ export default function LessonPage() {
                 </div>
               ))}
             </div>
+          </Section>
+        ) : null}
+
+        {lesson.knowledgeCheck && lesson.knowledgeCheck.length > 0 ? (
+          <Section icon={Brain} title="Knowledge check">
+            <ul className="space-y-2">
+              {lesson.knowledgeCheck.map((question, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-sm">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">
+                    {i + 1}
+                  </span>
+                  <span>{question}</span>
+                </li>
+              ))}
+            </ul>
           </Section>
         ) : null}
 

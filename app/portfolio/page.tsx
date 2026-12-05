@@ -13,7 +13,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatCard } from "@/components/shared/stat-card";
-import { semesters } from "@/data";
+import { semesters, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
 import { TechBadge } from "@/components/shared/tech-badge";
@@ -28,14 +28,14 @@ export default function PortfolioPage() {
         <PageHeader
           icon={Briefcase}
           title="Portfolio"
-          description="Every completed capstone is showcased here as a portfolio project — a live demonstration of your skills as an AI automation engineer."
+          description="Every completed capstone is showcased here as a portfolio project — a live demonstration of your skills across your learning tracks."
         />
 
         <section className="grid gap-4 sm:grid-cols-3">
           <StatCard
             label="Projects shipped"
             value={completed.length}
-            sub="of 6 capstones"
+            sub={`of ${semesters.length} capstones`}
             icon={FolderGit2}
             prominent
             accent="bg-gradient-to-br from-accent/20 to-accent/5 text-accent"
@@ -76,6 +76,8 @@ export default function PortfolioPage() {
               const capstone = semester.capstone;
               const prog = getCapstoneProgress(capstone.id);
               const review = prog.finalReview.trim();
+              const track = semesterTrack(semester);
+              const unitLabel = semester.unitLabel ?? "Semester";
               return (
                 <article
                   key={capstone.id}
@@ -92,7 +94,7 @@ export default function PortfolioPage() {
                       <Rocket className="h-5 w-5" />
                     </div>
                     <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                      Semester {semester.number}
+                      {track.title} · {unitLabel} {semester.number}
                     </span>
                   </div>
                   <h2 className="mt-4 text-base font-bold leading-snug">{capstone.title}</h2>

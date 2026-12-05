@@ -5,7 +5,7 @@ import { ChevronRight, NotebookPen } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState } from "@/components/shared/empty-state";
-import { semesters } from "@/data";
+import { semesters, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
 import { lessonHref, capstoneHref } from "@/lib/routes";
 import { formatDate } from "@/lib/utils";
@@ -97,7 +97,8 @@ export default function NotesPage() {
                       className="group panel flex flex-col p-4 transition-colors hover:border-primary/40"
                     >
                       <span className="text-[11px] text-muted-foreground">
-                        Capstone · Semester {semester.number}
+                        Capstone · {semesterTrack(semester).title} ·{" "}
+                        {semester.unitLabel ?? "Semester"} {semester.number}
                       </span>
                       <h3 className="mt-1.5 truncate text-sm font-semibold group-hover:text-primary">
                         {semester.capstone.title}

@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
-import { semesters } from "@/data";
+import { semesters, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
 import { TechBadge } from "@/components/shared/tech-badge";
@@ -39,6 +39,8 @@ export default function CapstonePage() {
   const capstone = semester.capstone;
   const prog = getCapstoneProgress(capstone.id);
   const checklistDone = capstone.checklist.filter((c) => prog.checklist[c]).length;
+  const track = semesterTrack(semester);
+  const unitLabel = semester.unitLabel ?? "Semester";
 
   return (
     <AppShell>
@@ -57,7 +59,7 @@ export default function CapstonePage() {
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Semester {semester.number}
+              {track.title} · {unitLabel} {semester.number}
             </span>
             <DifficultyBadge difficulty={capstone.difficulty} />
             {capstone.technologies.map((tech) => (

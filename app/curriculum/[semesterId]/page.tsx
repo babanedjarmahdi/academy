@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { AppShell } from "@/components/layout/app-shell";
-import { getSemester, semesterLessons } from "@/data";
+import { getSemester, semesterLessons, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
 import { lessonHref, capstoneHref } from "@/lib/routes";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
@@ -35,6 +35,8 @@ export default function SemesterPage() {
   const capstoneProg = getCapstoneProgress(semester.capstone.id);
   const allDone = doneLessons.length === lessons.length;
   const pct = lessons.length === 0 ? 0 : Math.round((doneLessons.length / lessons.length) * 100);
+  const track = semesterTrack(semester);
+  const unitLabel = semester.unitLabel ?? "Semester";
 
   return (
     <AppShell>
@@ -65,7 +67,8 @@ export default function SemesterPage() {
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                  Semester {semester.number} &middot; {semester.duration}
+                  {track.title} &middot; {unitLabel} {semester.number} &middot;{" "}
+                  {semester.duration}
                 </p>
                 <h1 className="mt-0.5 text-2xl font-bold tracking-tight sm:text-3xl">
                   {semester.title}

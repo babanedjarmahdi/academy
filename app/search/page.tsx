@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Search, SearchX } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
-import { allLessons, allCapstones, semesters, getLessonContext, getCapstoneContext } from "@/data";
+import { allLessons, allCapstones, semesters, getLessonContext, getCapstoneContext, semesterTrack } from "@/data";
 import { useAcademy } from "@/context/academy-provider";
 import { lessonHref, capstoneHref } from "@/lib/routes";
 import { DifficultyBadge } from "@/components/shared/difficulty-badge";
@@ -37,6 +37,7 @@ export default function SearchPage() {
           lesson.description,
           lesson.whyLearn,
           ...lesson.objectives,
+          ...(lesson.topics ?? []),
           ...lesson.useCases,
           ...lesson.technologies,
           ...lesson.checklist,
@@ -56,6 +57,7 @@ export default function SearchPage() {
           technologies: lesson.technologies,
           href: lessonHref(ctx.semester, ctx.module, ctx.lesson),
           semester: ctx.semester.number,
+          track: semesterTrack(ctx.semester).shortLabel,
           completed: getLessonProgress(lesson.id).completed,
         };
       });
@@ -86,6 +88,7 @@ export default function SearchPage() {
           technologies: capstone.technologies,
           href: capstoneHref(ctx.semester),
           semester: ctx.semester.number,
+          track: semesterTrack(ctx.semester).shortLabel,
           completed: getCapstoneProgress(capstone.id).completed,
         };
       });
@@ -169,7 +172,9 @@ export default function SearchPage() {
                             : "bg-primary/10 text-primary"
                         )}
                       >
-                        {r.kind === "capstone" ? "Project" : `S${r.semester}`}
+                        {r.kind === "capstone"
+                          ? `Project · ${r.track}`
+                          : `${r.track} · S${r.semester}`}
                       </span>
                       <h3 className="truncate text-sm font-semibold group-hover:text-primary">
                         {r.title}

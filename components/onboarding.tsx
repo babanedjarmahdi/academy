@@ -12,10 +12,19 @@ import {
 import { useAcademy } from "@/context/academy-provider";
 import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
 import { LogoMark } from "@/components/brand/logo";
+import { CURRICULA, allCapstones, allLessons, semesters } from "@/data";
 
 const highlights = [
-  { icon: Code2, title: "6 semesters", text: "96 hands-on lessons from zero to expert." },
-  { icon: Workflow, title: "Real projects", text: "6 capstone builds for your portfolio." },
+  {
+    icon: Code2,
+    title: `${semesters.length} semesters`,
+    text: `${allLessons().length} hands-on lessons across ${CURRICULA.length} tracks, from zero to expert.`,
+  },
+  {
+    icon: Workflow,
+    title: "Real projects",
+    text: `${allCapstones().length} capstone builds for your portfolio.`,
+  },
   { icon: Rocket, title: "Gamified learning", text: "XP, levels, streaks, and achievements." },
 ];
 

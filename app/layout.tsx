@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Nexus",
   description:
-    "From zero to expert in AI automation engineering — a hands-on curriculum with projects, XP, and achievements.",
+    "From zero to expert across backend engineering and AI/ML — hands-on curricula with projects, XP, and achievements.",
 };
 
 export default function RootLayout({

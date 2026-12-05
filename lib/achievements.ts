@@ -77,7 +77,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "three-projects", title: "Portfolio Builder", description: "Complete three capstone projects.", icon: FolderGit2, reward: 300 },
   { id: "semester-one", title: "Foundations Done", description: "Complete Semester 1.", icon: GraduationCap, reward: 150 },
   { id: "full-stack", title: "Full Stack", description: "Complete three full semesters.", icon: Layers, reward: 400 },
-  { id: "graduate", title: "Graduate", description: "Complete all six semesters.", icon: Award, reward: 1000 },
+  { id: "graduate", title: "Graduate", description: "Complete six semesters across any track.", icon: Award, reward: 1000 },
   { id: "streak-3", title: "Momentum", description: "Reach a 3-day study streak.", icon: Star, reward: 50 },
   { id: "streak-7", title: "Weekly Warrior", description: "Reach a 7-day study streak.", icon: CalendarCheck, reward: 100 },
   { id: "streak-30", title: "Monthly Marathon", description: "Reach a 30-day study streak.", icon: CalendarCheck, reward: 250 },

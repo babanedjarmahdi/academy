@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAcademy } from "@/context/academy-provider";
-import { getLessonContext, nextLessonInSequence } from "@/data";
+import { getLessonContext, nextLessonInSequence, CURRICULA, allCapstones, allLessons, trackProgress } from "@/data";
 import { lessonHref } from "@/lib/routes";
 import { ACHIEVEMENTS } from "@/lib/achievements";
 import { formatDuration, formatRelative, todayKey } from "@/lib/utils";
@@ -166,6 +166,8 @@ export function Dashboard() {
               accent="bg-gradient-to-br from-warning/20 to-warning/5 text-warning"
             />
           </motion.section>
+
+          <TracksPanel />
         </div>
 
         <div className="space-y-4">
@@ -221,6 +223,86 @@ export function Dashboard() {
         </div>
       </div>
     </div>
+  );
+}
+
+function TracksPanel() {
+  const { getLessonProgress, getCapstoneProgress } = useAcademy();
+
+  const completedLessonIds = new Set(
+    allLessons()
+      .filter((lesson) => getLessonProgress(lesson.id).completed)
+      .map((lesson) => lesson.id)
+  );
+  const completedCapstoneIds = new Set(
+    allCapstones()
+      .filter((capstone) => getCapstoneProgress(capstone.id).completed)
+      .map((capstone) => capstone.id)
+  );
+
+  return (
+    <motion.section {...fadeUp(0.08)} className="panel p-5 sm:p-6">
+      <div className="flex items-center justify-between">
+        <p className="eyebrow text-muted-foreground">Learning tracks</p>
+        <Link
+          href="/curriculum"
+          className="text-xs font-semibold text-primary transition-colors hover:text-primary-hover"
+        >
+          Curriculum
+        </Link>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {CURRICULA.map((track) => {
+          const prog = trackProgress(
+            track.id,
+            completedLessonIds,
+            completedCapstoneIds
+          );
+          const Icon = track.icon;
+          return (
+            <Link
+              key={track.id}
+              href={`/curriculum#${track.id}`}
+              className="group rounded-lg border border-border/40 bg-secondary/40 p-3.5 transition-colors hover:border-primary/40"
+            >
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                  style={{
+                    backgroundColor: `${track.color}1e`,
+                    color: track.color,
+                  }}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold group-hover:text-primary">
+                    {track.shortLabel}
+                  </p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {prog.completedSemesters}/{prog.totalSemesters} semesters
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
+                <div
+                  className="h-full rounded-full transition-all duration-700"
+                  style={{
+                    width: `${prog.percent}%`,
+                    backgroundColor: track.color,
+                  }}
+                />
+              </div>
+              <p className="mt-1.5 text-[11px] text-muted-foreground">
+                {prog.completedLessons}/{prog.totalLessons} lessons ·{" "}
+                {prog.percent}%
+              </p>
+            </Link>
+          );
+        })}
+      </div>
+    </motion.section>
   );
 }
 

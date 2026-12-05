@@ -2,6 +2,8 @@ import type { LucideIcon } from "lucide-react";
 
 export type Difficulty = "beginner" | "intermediate" | "advanced" | "expert";
 
+export type DepthLevel = "understand" | "implement" | "awareness";
+
 export interface ResourceLink {
   label: string;
   url: string;
@@ -32,6 +34,9 @@ export interface Lesson {
   exercises: string[];
   miniProject: MiniProject;
   checklist: string[];
+  topics?: string[];
+  depth?: DepthLevel;
+  knowledgeCheck?: string[];
 }
 
 export interface Module {
@@ -67,6 +72,10 @@ export interface Semester {
   xp: number;
   modules: Module[];
   capstone: Capstone;
+  /** Optional learning track. Existing semesters default to the AI automation track. */
+  trackId?: string;
+  /** Optional label for the unit inside a track, e.g. "Phase" instead of "Semester". */
+  unitLabel?: string;
 }
 
 export interface LessonProgress {

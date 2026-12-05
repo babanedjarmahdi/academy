@@ -79,8 +79,28 @@ npm.cmd run typecheck
 ✓ Passes with no errors
 ```
 
-### Build Status
-Production build initiated and running (see background shell output). Build configuration is valid; the lengthy compile time is due to Next.js 15.5.22 SWC compilation of 150+ new lessons and track-aware components.
+### Build & Dev Server Status
+`npm.cmd run dev` (Next.js 15.5.22) starts cleanly: `Ready in 1439ms`, listening on
+`http://localhost:3000`, with no environment variables required.
+
+Why this needed a config change: every file that already existed in this checkout is
+owned by a **different Windows account SID** (`S-1-5-21-2352099022-…-1001`) than the
+account running the tooling (`AGUIRA\Informatics`, `S-1-5-21-3726966039-…-1001`). The
+foreign ACL grants the current user `Read/Execute/Write` but **not `DELETE`**, so the
+pre-existing `.next` folder cannot be emptied, deleted or renamed. `next dev` needs
+exactly that (and the same limitation broke `git add`/`git commit`, which replace
+`.git/index` and `refs/heads/main` atomically). Fix applied, minimal and reversible:
+`next.config.mjs` now writes build output to `.next-run` (`NEXT_DIST_DIR` overrides it,
+and it can be set back to `.next` once folder ownership is fixed); `.next-run/` is
+git-ignored.
+
+Verified in the running app (0 console errors on every page):
+- `/` — dashboard, Tracks panel showing 3 tracks (AI Automation 0/96, Backend 0/73, AI/ML 0/77), 0 of 246 lessons
+- `/curriculum` — three track sections, 17 semester links (6 + 5 + 6)
+- `/curriculum/backend-semester-1` — "BACKEND ENGINEERING · SEMESTER 1 · 6 WEEKS" with the track unit label
+- `/curriculum/backend-semester-1/backend-s1-m1/backend-s1-m1-l1` — depth badge (IMPLEMENT), Topics covered, Prerequisites, Knowledge check, Resources, Exercises, Mini project, checklist
+- `/projects` — capstones grouped per track; `/portfolio` — empty state
+- `npm.cmd run typecheck` — no errors
 
 ### Data Integrity
 - 150 unique new lessons verified (73 Backend + 77 AI/ML)
@@ -100,9 +120,9 @@ Production build initiated and running (see background shell output). Build conf
 
 ## 4. Known Limitations
 
-1. **Git Index Write Failure**: `git add` and `git commit` fail with "unable to write new index file" due to filesystem permissions on the `.next` build directory and possibly ACL restrictions on the E: drive. All file changes are present on disk; version control commit may require running `git reset` or addressing drive permissions.
+1. **Folder ownership (environment, not code)**: files that pre-date this session are owned by a different Windows SID, so this account cannot delete or rename them. Workarounds used: build output goes to `.next-run`, and the commit was created via a temporary index + `commit-tree` + `push` (local `.git/index` and `refs/heads/main` were then refreshed in place). Permanent fix: from an elevated prompt run `takeown /f "E:\New folder (3)\acadimy" /r /d y` then `icacls "E:\New folder (3)\acadimy" /reset /t`, or re-clone the repo; afterwards `distDir` can go back to `.next`.
 
-2. **Build Time**: Production build consumes significant CPU (~400% over 5s baseline) and takes extended time due to SWC compilation of all 150+ new lessons and track-aware components.
+2. **Production build not re-measured**: `next dev` is verified; a full `next build` was not timed after the `distDir` fix (the pre-fix attempt hung on `.next`).
 
 3. **Docker Documentation URL**: `docs.docker.com` blocked in current environment; alternative MDN/docs URLs used instead.
 
@@ -141,8 +161,9 @@ Production build initiated and running (see background shell output). Build conf
 - **Data Layer**: ✅ All curricula, builders, types, and constants ported and merged. Typecheck passes.
 - **UI Track-Awareness**: ✅ Minimal edits to redesigned UI; all user design tokens preserved.
 - **Progress Tracking**: ✅ Per-track progress panel added to dashboard; onboarding counts updated.
-- **Build Verification**: ⏳ Production build in progress; awaiting completion.
-- **Git Commit**: ⚠️ Blocked by filesystem permissions on .next directory/index. Recommend addressing drive ACLs or using `git commit -am` after clearing build cache.
+- **Build Verification**: ✅ `npm run dev` starts in ~1.4 s and all pages serve with 0 console errors. `next build` re-measurement still pending.
+- **Git Commit**: ✅ Committed as `ca924ff` and pushed to `origin/main` (`https://github.com/babanedjarmahdi/academy`) on top of `080965b`; working tree clean.
+- **Needs your decision**: whether to keep `distDir: ".next-run"` or fix folder ownership (see Limitations #1) and revert it to `.next`.
 
 ---
 

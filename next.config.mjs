@@ -1,12 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // The default `.next` folder in this checkout is owned by a different Windows
-  // account, so it cannot be replaced (deleted/renamed) by the current user,
-  // which makes `next dev` / `next build` hang on startup. Build output goes to
-  // `.next-run` instead. Override with NEXT_DIST_DIR, or set it back to ".next"
-  // once folder ownership is fixed.
-  distDir: process.env.NEXT_DIST_DIR || ".next-run",
+  // This checkout's default `.next` folder is owned by a different Windows
+  // account, so it cannot be replaced by the current user and `next dev` /
+  // `next build` hang on it. Locally we therefore write to `.next-run`
+  // (overridable with NEXT_DIST_DIR).
+  //
+  // Vercel's Next.js builder requires the output at `.next` and fails the
+  // deployment when `distDir` is customised, so the override is skipped there.
+  ...(process.env.VERCEL
+    ? {}
+    : { distDir: process.env.NEXT_DIST_DIR || ".next-run" }),
 };
 
 export default nextConfig;

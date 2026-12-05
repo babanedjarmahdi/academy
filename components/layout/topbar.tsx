@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Bell, Flame, Search } from "lucide-react";
+import { Bell, Flame, LogIn, Search } from "lucide-react";
 import { useAcademy } from "@/context/academy-provider";
+import { useSync } from "@/context/sync-provider";
 import { ProfileMenu } from "@/components/sync/profile-menu";
 import { LogoMark } from "@/components/brand/logo";
 
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { streak, levelInfo } = useAcademy();
+  const { configured, email } = useSync();
   const router = useRouter();
 
   const openSearch = () => router.push("/search");
@@ -53,6 +56,16 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       </button>
 
       <div className="ml-auto flex items-center gap-2.5">
+        {configured && !email ? (
+          <Link
+            href="/settings"
+            className="hidden items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 sm:flex"
+            title="Sign in to sync your progress"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            Sign in
+          </Link>
+        ) : null}
         <span
           className="hidden items-center gap-1.5 rounded-xl border border-accent/25 bg-gradient-to-r from-accent/15 to-primary/10 px-3 py-1.5 text-xs font-medium text-accent sm:flex"
           title="Study streak"
